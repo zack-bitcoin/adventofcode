@@ -25,11 +25,10 @@ function distance2(a, b,      a2){
 }
 END {
     sum = 0
-    sum += 6*Pos[1]
-    sum += (6*Pos[6] - 1)
-    sum += (6*Pos[5] - 1)
-    sum += (6*Pos[4] - 1)
-    sum += (6*Pos[3] - 1)
-    sum += (6*Pos[2] - 1)
+    for(i=1; i<=6; i++){
+	sum += Pos[i]
+    }
+    sum *= 6
+    sum -= 5
     print(sum)
 }
