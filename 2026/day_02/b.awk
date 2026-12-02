@@ -31,6 +31,7 @@ function distance2(a, b,      a2){
 }
 
 END {
+    #there were no Gs in my input.
     #roygbv
     sum = 0
     sum += 6*Pos[1]
