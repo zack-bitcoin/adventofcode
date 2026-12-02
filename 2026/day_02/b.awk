@@ -1,4 +1,3 @@
-
 BEGIN{
     Cycle = "roygbv"
     pos = 1 #r
@@ -12,16 +11,11 @@ function distance(a, b) {
     return(distance2(a, b))
 }
 function distance2(a, b,      a2){
-    if(a == b){
-	return(0)
-    }
+    if(a == b){ return(0) }
     a2 = a + 1
-    if(a2 > 6) {
-	a2 = a2 % 6
-    }
+    if(a2 > 6) { a2 = a2 % 6 }
     return(1+distance2(a2, b))
 }
-
 {
     word = $0
     for(i=1; i<=length(word); i++){
@@ -29,16 +23,13 @@ function distance2(a, b,      a2){
 	Pos[letter] += 1
     }
 }
-
 END {
-    #there were no Gs in my input.
-    #roygbv
     sum = 0
     sum += 6*Pos[1]
     sum += (6*Pos[6] - 1)
     sum += (6*Pos[5] - 1)
-    sum += (6*Pos[3] - 2)
+    sum += (6*Pos[4] - 1)
+    sum += (6*Pos[3] - 1)
     sum += (6*Pos[2] - 1)
-
     print(sum)
 }
