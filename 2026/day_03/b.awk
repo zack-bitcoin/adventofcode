@@ -1,7 +1,6 @@
 {
     width = length($0)
     Line[NR] = $0
-    #print($0)
 }
 END {
     height = NR
@@ -9,7 +8,6 @@ END {
     count_squares()
     print(sum)
 }
-
 function count_squares(i, j, i2, j2){
     #point 2 always downwards from point 1
     #point 2 never rightwards from point 1
@@ -22,12 +20,7 @@ function count_squares(i, j, i2, j2){
 		for(i2=i+1; i2<=height; i2++){
 		    for(j2=1; j2<=j; j2++){
 			count_square(i, j, i2, j2)
-		    }
-		}
-	    }
-	}
-    }
-}
+		    }}}}}}
 function count_square(i, j, i2, j2,     di, dj, i3, j3, i4, j4){
     di = i2-i#i2 = i+di #di always positive
     dj = j2-j#j2 = j+dj #dj never positive
@@ -42,7 +35,4 @@ function count_square(i, j, i2, j2,     di, dj, i3, j3, i4, j4){
 	    letter4 = substr(Line[i4], j4, 1)
 	    if(letter4 == "#"){
 		sum += 1
-	    }
-	}
-    }
-}
+	    }}}}
