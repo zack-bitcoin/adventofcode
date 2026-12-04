@@ -20,15 +20,9 @@ function is_cycle(pattern, string, n,      n2, p, s){
 	n2 = length(pattern)
     p = substr(pattern, n2, 1)
     s = substr(string, n, 1)
-    if((p == " ") && (s == "?"))
-	return(is_cycle(pattern, string, n+1))
-    if(p == " "){
-	pattern2 = substr(pattern, 1, n2-1) s substr(pattern, n2+1)
-	return(is_cycle(pattern2, string, n+1))
-    }
-    if(s == "?")
-	return(is_cycle(pattern, string, n+1))
-    if(p == s)
-	return(is_cycle(pattern, string, n+1))
-    return(0)
+    if((!(p == " ")) && (!(s == "?")) && (!(p == s)))
+	return(0)
+    if((p == " ") && (!(s == "?")))
+	pattern = substr(pattern, 1, n2-1) s substr(pattern, n2+1)
+    return(is_cycle(pattern, string, n+1))
 }
