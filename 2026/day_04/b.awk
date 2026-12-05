@@ -5,7 +5,7 @@ function min_cycle(s,     len, i){
         if(valid_cycle(s, i))
             return(i)
 }
-function valid_cycle(s, l,      i, x, j, letter){
+function valid_cycle(s, l,      steps, i, x, j, letter){
     steps = int(length(s)/l)+1
     for(i=1; i<=l; i++){
         x = "?"

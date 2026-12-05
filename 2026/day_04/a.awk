@@ -3,7 +3,6 @@
     sum += r
 }
 END {print(sum)}
-
 function min_cycle(s,     len, i){
     len = length(s)
     for(i=1; i<=len; i++)
@@ -26,6 +25,5 @@ function valid_cycle(s, l){
             }
         }
     }
-    #print("cycle length success " l)
     return(l)
 }
