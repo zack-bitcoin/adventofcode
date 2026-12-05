@@ -1,5 +1,5 @@
 {
-    ManyAs = split($0, A, " ")
+    ManyButtons = split($0, Buttons, " ")
 }
 END{
     tree(0, 3)
@@ -9,8 +9,8 @@ END{
     print(sum)
 }
 function tree(n, many,     n2, i){
-    for(i=1; i<=ManyAs; i++){
-	n2 = button(A[i], n)
+    for(i=1; i<=ManyButtons; i++){
+	n2 = button(Buttons[i], n)
 	if(n2 > 9999){n2 = n}
 	if(!(Results[n2] == 1)){
 	    Results[n2] = 1
@@ -18,33 +18,22 @@ function tree(n, many,     n2, i){
 	}
     }
 }
-function button(s, n,      n2, a, b){
+function button(s, n){
     if(s == "[bksp]"){
-	n2 = substr(n, 1, length(n)-1)
-	return(n2+0)
+	return(substr(n, 1, length(n)-1)+0)
     }
     if(s == "[oct]"){
-	n2 = sprintf("%o", n)
-	return(n2+0)
+	return(sprintf("%o", n)+0)
     }
     if(substr(s, 2, 1) == "*"){
-	a = substr(s, 3, length(s)-1)
-	n2 = n*a
-	return(n2)
+        return(n*substr(s, 3, length(s)-1))
     }
     if(substr(s, 2, 1) == "/"){
-	a = substr(s, 3, length(s)-1)
-	n2 = int(n/a)
-	return(n2)
+	return(int(n/substr(s, 3, length(s)-1)))
     }
     if(substr(s, 3, 1) == "-"){
-	a = substr(s, 2, 1)
-	b = substr(s, 5, 1)
-	n = n""
-	gsub(a, b, n)
+	gsub(substr(s, 2, 1), substr(s, 5, 1), n)
 	return(n)
     }
-    n = n substr(s, 2, length(s)-1)
-    n = n+0
-    return(n)
+    return((n substr(s, 2, length(s)-1))+0)
 }
