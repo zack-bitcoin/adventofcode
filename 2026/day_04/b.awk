@@ -1,28 +1,36 @@
 {s = s $0}
-END { print(min_cycle(s)) }
+END {
+    print(min_cycle(s)) }
 function string_length(c, n){
     if(n < 1){ return("") }
     return(c string_length(c, n-1))
 }
-function min_cycle(s,      i, t, b){
+function min_cycle(s,      Pattern, i, t, b){
     for(i=1; i>0; i++){
-	t = string_length(" ", i)
-	b = is_cycle(t, s, 1)
+	b = is_cycle(Pattern, i, s, 1)
 	if(b){ return(i) }
+	delete Pattern
     }
 }
-function is_cycle(pattern, string, n,      n2, p, s){
-    if(n > length(string) ) {return(length(pattern))}
-    n2= n % length(pattern)
-    if(n2 == 0) {n2 = length(pattern)}
-    p = substr(pattern, n2, 1)
-    s = substr(string, n, 1)
-    if((!(p == " ")) && (!(s == "?")) && (!(p == s))) {
+function is_cycle(Pattern, lp, string, n){
+    n2 = n
+    ls = length(string)
+    while(1 == 1){
+	if(n > ls ) {return(lp)}
+	p = Pattern[n2]
+	p2 = Pattern[n2]
+	q = substr(string, n, 1)
+	if(!(q == "?")){
+	    if((p) && (!(p == q))) {
 	#the pattern has a contradition, so this size of cycle is not possible.
-	return(0)}
-    if((p == " ") && (!(s == "?"))){
+		return(0)}
+	    if((!p)){
 	#filling in one more letter in the pattern.
-	pattern = substr(pattern, 1, n2-1) s substr(pattern, n2+1)
+		Pattern[n2] = q
+	    }
+	}
+	n+=1
+	n2+=1
+	if(n2>lp){n2=1}
     }
-    return(is_cycle(pattern, string, n+1))
 }
