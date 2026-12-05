@@ -2,7 +2,7 @@
     ManyAs = split($0, A, " ")
 }
 END{
-    tree(0, 3)
+     tree(0, 3)
     for(key in Results){
 	sum += key
     }
