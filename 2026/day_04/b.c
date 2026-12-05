@@ -1,3 +1,7 @@
+// compile like: gcc b.c
+// run like this: cat input | ./a.out
+
+
 #include <stdio.h>
 char string[30000];
 int valid_cycle(int p, char s[], int l){
