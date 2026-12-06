@@ -1,24 +1,29 @@
 #helper functions to keep track of the connections between lights.
 function connect(a, b){
+    #make a bidirectional connection between a and b.
     connect2(a, b)
     connect2(b, a)
 }
 function connect2(a, b){
+    #make a one direction connection between a and b.
     if(Connection[a])
         Connection[a] = Connection[a] "," b
     else 
         Connection[a] = b
 }
 function unconnect_all(a,      M, As, i){
+    #disconnect `a` from all of its peers.
     M = split(Connection[a], As, ",")
     for(i=1; i<=M; i++)
         unconnect(a, As[i])
 }
 function unconnect(a, b){
+    #break connection in both directions between a and b.
     unconnect2(a, b)
     unconnect2(b, a)
 }
 function unconnect2(a, b,     s1, M, s2, i){
+    #break connection in one direction between a and b.
     s1=Connection[a]
     M = split(s1, C, ",")
     Connection[a] = ""
