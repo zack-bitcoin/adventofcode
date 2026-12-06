@@ -88,33 +88,29 @@ END{
         }
     }
     match(corners_list, /[0-9]+/)
-    CL1 = substr(corners_list, RSTART, RLENGTH)
-    top_row = make_top_row(CL1, sides_list, corners_list)
+    top_left_corner = substr(corners_list, RSTART, RLENGTH)
+    top_row = make_top_row(top_left_corner,
+			   sides_list, corners_list)
 
     #calculate the absolute position of every node in the square,
     #going row by row.
     index_from(top_row, 1)
 
-    #linear interpolation to find the result.
     split(Pos[1], A1, ",")
     split(Pos[2], A2, ",")
-    split(Pos[3], A3, ",")
     split(Pos[2026], A4, ",")
-    if((A1[1] - 47) == (A2[1] - 29)){
-	R1 = A4[1] - (A1[1] - 47)
-    } else if ((A1[1] + 47) == (A2[1] + 29)){
-	R1 = (A1[1] + 47) - A4[1]
-    } else {
-	print("can't find R1")
-    }
-    if((A1[2] - 30) == (A2[2] - 59)){
-	R2 = A4[2] - (A1[2] -30)
-    } else if ((A1[2] + 30) == (A2[2] + 59)){
-	R2 = (A1[2] + 30) - A4[2]
-    } else {
-	print("can't find R2")
-    }
+    R1 = interpolate(A1[1], A2[1], A4[1], 47, 29)
+    R2 = interpolate(A1[2], A2[2], A4[2], 30, 59)
     print("Part 2: " R1 "," R2)
+}
+function interpolate(a1, a2, a4, n1, n2){
+    if((a1 - n1) == (a2 - n2)){
+	return(a4 - (a1 - n1))
+    } else if ((a1 + n1) == (a2 + n2)){
+	return((a1 + n1) - a4)
+    } else {
+	print("interpolate failure")
+    }
 }
 function index_from(edge, row_number,      M, E, i){
     if(!edge){return(0)}
@@ -125,8 +121,7 @@ function index_from(edge, row_number,      M, E, i){
 	    print("Part 1: " E[i])
 	}
     }
-    edge2 = next_edge(edge)
-    return(index_from(edge2, row_number+1))
+    return(index_from(next_edge(edge), row_number+1))
 }
 function next_edge(edge,        M, E, i, j, N, Cs, edge2, Es) {
     #given the top row, find the 2nd row, and then disconnect the top row.
