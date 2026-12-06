@@ -31,20 +31,21 @@ function unconnect2(a, b,     s1, M, s2, i, AB){
         if(!(C[i] == b))
             connect2(a, C[i])
 }
-
-function top_right(TL, sides_list,      B, Es, Cs){
+function make_top_row(TL, sides, corners,      B1, Es, Cs){
 #given the top left corner, and a list of which nodes are sides
-#and corners. store the top row into EDGE.
-    split(Connection[TL], B, ",")
-    list2set(sides_list, Es)
-    list2set(corners_list, Cs)
-    return(walk_edge(B[1], TL, Es, Cs))
+#and corners. store the top row into EDGE
+    match(Connection[TL], /[0-9]+/)
+    B1 = substr(Connection[TL], RSTART, RLENGTH)
+    list2set(sides, Es)
+    list2set(corners, Cs)
+    return(TL walk_edge(B1, TL, Es, Cs))
 }
 function list2set(l, Es,      E, M, i){
     M = split(l, E, ",")
     for(i=1; i<=M; i++){
 	Es[E[i]] = 1
     }
+    return(M)
 }
 function walk_edge(node, behind, Es, Cs,     B, M, i, E){
     #behind starts as a corner, and node is one of the peers
@@ -58,7 +59,7 @@ function walk_edge(node, behind, Es, Cs,     B, M, i, E){
                 return(walk_edge(B[i], node, Es, Cs))
             } else if(Cs[B[i]]){
                 EDGE = EDGE "," B[i]
-                return(B[i])
+                return(EDGE)
             }
         }
     }
@@ -86,15 +87,13 @@ END{
             sides_list = sides_list "," key
         }
     }
-    split(substr(corners_list, 2), CL, ",")
-    EDGE = ""
-    TR = top_right(CL[1], sides_list) 
-    EDGE = CL[1] EDGE 
-    #EDGE is a list of nodes on the top row of the square.
+    match(corners_list, /[0-9]+/)
+    CL1 = substr(corners_list, RSTART, RLENGTH)
+    top_row = make_top_row(CL1, sides_list, corners_list)
 
     #calculate the absolute position of every node in the square,
-    #by going row by row, starting at the top edge we have already found.
-    index_from(EDGE, 1)
+    #going row by row.
+    index_from(top_row, 1)
 
     #linear interpolation to find the result.
     split(Pos[1], A1, ",")
@@ -131,9 +130,7 @@ function index_from(edge, row_number,      M, E, i){
 }
 function next_edge(edge,        M, E, i, j, N, Cs, edge2, Es) {
     #given the top row, find the 2nd row, and then disconnect the top row.
-    M = split(edge, E, ",")
-    for(i=1; i<=M; i++)
-        Es[E[i]] = 1
+    M = list2set(edge, Es, E)
     edge2 = ""
     for(i=1; i<=M; i++){
         N = split(Connection[E[i]], Cs, ",")
