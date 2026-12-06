@@ -89,9 +89,8 @@ function index_from(edge, row_number,      M, E, i){
     #storing absolute position of every node in the square.
     if(!edge){return(0)}
     M = split(edge, E, ",")
-    for(i=1; i<=M; i++){
+    for(i=1; i<=M; i++)
 	Pos[E[i]] = row_number "," i
-    }
     edge2 = next_edge(edge)
     return(index_from(edge2, row_number+1))
 }
