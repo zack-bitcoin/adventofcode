@@ -53,12 +53,7 @@ END{
             middles += 1
         }
     }
-    if(corners != 4){
-        print("corners was " corners)
-        exit
-    }
     split(substr(corners_list, 2), CL, ",")
-    print("corners " corners_list) 
     print("top left corner is " CL[1])
     EDGE = ""
     TR = top_right(CL[1], sides_list)
@@ -90,7 +85,7 @@ END{
     print("result: " R1 "," R2)
 }
 function index_from(edge, row_number,      M, E, i){
-    if(row_number == 42){return(0)}
+    if(!edge){return(0)}
     M = split(edge, E, ",")
     for(i=1; i<=M; i++){
         Index[row_number, i] = E[i]
@@ -100,9 +95,7 @@ function index_from(edge, row_number,      M, E, i){
     return(index_from(edge2, row_number+1))
 }
 function next_edge(edge,        M, E, i, j, N, Cs, edge2, Es) {
-    if(!(edge)){ return(0) }
     M = split(edge, E, ",")
-    delete Es
     for(i=1; i<=M; i++)
         Es[E[i]] = 1
     edge2 = ""
