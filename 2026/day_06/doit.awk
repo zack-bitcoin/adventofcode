@@ -1,12 +1,42 @@
-@include "graph.awk"
+#helper functions to keep track of the connections between lights.
+function connect(a, b){
+    connect2(a, b)
+    connect2(b, a)
+}
+function connect2(a, b){
+    if(Connection[a])
+        Connection[a] = Connection[a] "," b
+    else 
+        Connection[a] = b
+}
+function unconnect_all(a,      M, As, i){
+    M = split(Connection[a], As, ",")
+    for(i=1; i<=M; i++)
+        unconnect(a, As[i])
+}
+function unconnect(a, b){
+    unconnect2(a, b)
+    unconnect2(b, a)
+}
+function unconnect2(a, b,     s1, M, s2, i){
+    s1=Connection[a]
+    M = split(s1, C, ",")
+    Connection[a] = ""
+    for(i=1; i<=M; i++)
+        if(!(C[i] == b))
+            connect2(a, C[i])
+}
+
 function top_right(TL, sides_list,      B){
+#given the top left corner, and a list of which nodes are sides
+#and corners. store the top row into EDGE.
     split(Connection[TL], B, ",")
     return(walk_edge(B[1], TL, sides_list, corners_list))
 }
 function walk_edge(node, behind, edge, corners,     B, M, i){
     #behind starts as a corner, and node is one of the peers
     #of that corner. We walk towards another corner, making
-    #a list of the nodes on this edge into the global variable EDGE.
+    #a list of the nodes on this edge
     EDGE = EDGE "," node
     M = split(Connection[node], B, ",")
     for(i=1; i<=M; i++){
@@ -29,7 +59,6 @@ function is_in(a, l,      M, L){
             return(1)
     return(0)
 }
-
 #loading the input into RAM
 {
     split($0, A, "-")
@@ -53,26 +82,20 @@ END{
         }
     }
     split(substr(corners_list, 2), CL, ",")
-    print("top left corner is " CL[1])
     EDGE = ""
-    TR = top_right(CL[1], sides_list) #sets EDGE to store the
-    #list of nodes on the top row of the square.
+    TR = top_right(CL[1], sides_list) 
     EDGE = CL[1] EDGE 
-    print("top right corner is " TR)
+    #EDGE is a list of nodes on the top row of the square.
 
-    #next calculate the absolute position of every node in the square,
+    #calculate the absolute position of every node in the square,
     #by going row by row, starting at the top edge we have already found.
     index_from(EDGE, 1)
 
-    print(Pos[1] " -> 47,30")
-    print(Pos[2] " -> 29,59")
-    print(Pos[3] " -> 56,35")
-    print(Pos[2026] " -> ???")
+    #linear interpolation to find the result.
     split(Pos[1], A1, ",")
     split(Pos[2], A2, ",")
     split(Pos[3], A3, ",")
     split(Pos[2026], A4, ",")
-    #linear interpolation to find the result.
     if((A1[1] - 47) == (A2[1] - 29)){
 	R1 = A4[1] - (A1[1] - 47)
     } else if ((A1[1] + 47) == (A2[1] + 29)){
@@ -87,14 +110,17 @@ END{
     } else {
 	print("can't find R2")
     }
-    print("result: " R1 "," R2)
+    print("Part 2: " R1 "," R2)
 }
 function index_from(edge, row_number,      M, E, i){
-    #storing absolute position of every node in the square.
     if(!edge){return(0)}
     M = split(edge, E, ",")
-    for(i=1; i<=M; i++)
+    for(i=1; i<=M; i++){
 	Pos[E[i]] = row_number "," i
+	if((i==21)&&(row_number==21)){
+	    print("Part 1: " E[i])
+	}
+    }
     edge2 = next_edge(edge)
     return(index_from(edge2, row_number+1))
 }
