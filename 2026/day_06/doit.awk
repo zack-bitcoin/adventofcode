@@ -22,7 +22,7 @@ function unconnect(a, b){
     unconnect2(a, b)
     unconnect2(b, a)
 }
-function unconnect2(a, b,     s1, M, s2, i){
+function unconnect2(a, b,     s1, M, s2, i, AB){
     #break connection in one direction between a and b.
     s1=Connection[a]
     M = split(s1, C, ",")
@@ -32,13 +32,21 @@ function unconnect2(a, b,     s1, M, s2, i){
             connect2(a, C[i])
 }
 
-function top_right(TL, sides_list,      B){
+function top_right(TL, sides_list,      B, Es, Cs){
 #given the top left corner, and a list of which nodes are sides
 #and corners. store the top row into EDGE.
     split(Connection[TL], B, ",")
-    return(walk_edge(B[1], TL, sides_list, corners_list))
+    list2set(sides_list, Es)
+    list2set(corners_list, Cs)
+    return(walk_edge(B[1], TL, Es, Cs))
 }
-function walk_edge(node, behind, edge, corners,     B, M, i){
+function list2set(l, Es,      E, M, i){
+    M = split(l, E, ",")
+    for(i=1; i<=M; i++){
+	Es[E[i]] = 1
+    }
+}
+function walk_edge(node, behind, Es, Cs,     B, M, i, E){
     #behind starts as a corner, and node is one of the peers
     #of that corner. We walk towards another corner, making
     #a list of the nodes on this edge
@@ -46,23 +54,15 @@ function walk_edge(node, behind, edge, corners,     B, M, i){
     M = split(Connection[node], B, ",")
     for(i=1; i<=M; i++){
         if(!(B[i] == behind)){
-            if(is_in(B[i], edge)){
-                return(walk_edge(B[i], node, edge, corners))
-            } else if (is_in(B[i], corners)){
+            if(Es[B[i]]){
+                return(walk_edge(B[i], node, Es, Cs))
+            } else if(Cs[B[i]]){
                 EDGE = EDGE "," B[i]
                 return(B[i])
             }
         }
     }
     print("walk edge error")
-}
-function is_in(a, l,      M, L){
-    #check whether string 'a' is in the comma seperated list l.
-    M = split(l, L, ",")
-    for(i=1; i<=M; i++)
-        if(a == L[i])
-            return(1)
-    return(0)
 }
 #loading the input into RAM
 {
