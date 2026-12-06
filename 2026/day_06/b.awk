@@ -4,7 +4,9 @@ function top_right(TL, sides_list,      B){
     return(walk_edge(B[1], TL, sides_list, corners_list))
 }
 function walk_edge(node, behind, edge, corners,     B, M, i){
-    #behind starts as a corner, and node is one of the peers of that corner. We walk towards another corner, making a list of the nodes on this edge into the global variable EDGE.
+    #behind starts as a corner, and node is one of the peers
+    #of that corner. We walk towards another corner, making
+    #a list of the nodes on this edge into the global variable EDGE.
     EDGE = EDGE "," node
     M = split(Connection[node], B, ",")
     for(i=1; i<=M; i++){
@@ -53,11 +55,13 @@ END{
     split(substr(corners_list, 2), CL, ",")
     print("top left corner is " CL[1])
     EDGE = ""
-    TR = top_right(CL[1], sides_list) #sets EDGE to store the list of nodes on the top row of the square.
+    TR = top_right(CL[1], sides_list) #sets EDGE to store the
+    #list of nodes on the top row of the square.
     EDGE = CL[1] EDGE 
     print("top right corner is " TR)
 
-    #next calculate the absolute position of every node in the square, by going row by row, starting at the top edge we have already found.
+    #next calculate the absolute position of every node in the square,
+    #by going row by row, starting at the top edge we have already found.
     index_from(EDGE, 1)
 
     print(Pos[1] " -> 47,30")
