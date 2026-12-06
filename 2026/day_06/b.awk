@@ -4,6 +4,7 @@ function top_right(TL, sides_list,      B){
     return(walk_edge(B[1], TL, sides_list, corners_list))
 }
 function walk_edge(node, behind, edge, corners,     B, M, i){
+    #behind starts as a corner, and node is one of the peers of that corner. We walk towards another corner, making a list of the nodes on this edge.
     EDGE = EDGE "," node
     M = split(Connection[node], B, ",")
     for(i=1; i<=M; i++){
@@ -19,12 +20,15 @@ function walk_edge(node, behind, edge, corners,     B, M, i){
     print("walk edge error")
 }
 function is_in(a, l,      M, L){
+    #check whether string 'a' is in the comma seperated list l.
     M = split(l, L, ",")
     for(i=1; i<=M; i++)
         if(a == L[i])
             return(1)
     return(0)
 }
+
+#loading the input into RAM
 {
     split($0, A, "-")
     Elements[A[1]] = 1
@@ -59,6 +63,8 @@ END{
     TR = top_right(CL[1], sides_list)
     EDGE = CL[1] EDGE 
     print("top right corner is " TR)
+
+    #next calculate the absolute position of every node in the square, by going row by row, starting at the top edge we have already found.
     index_from(EDGE, 1)
     print(Pos[1] " -> 47,30")
     print(Pos[2] " -> 29,59")
@@ -95,6 +101,7 @@ function index_from(edge, row_number,      M, E, i){
     return(index_from(edge2, row_number+1))
 }
 function next_edge(edge,        M, E, i, j, N, Cs, edge2, Es) {
+    #given the top row, find the 2nd row, and then disconnect the top row.
     M = split(edge, E, ",")
     for(i=1; i<=M; i++)
         Es[E[i]] = 1
