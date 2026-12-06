@@ -26,7 +26,6 @@ END{
                 corners_list = corners_list "," key
             } else if (M == 3){
                 sides += 1
-                s = Connection[key]
                 sides_list = sides_list "," key
             } else if (M == 4){
                 middles += 1
@@ -52,12 +51,7 @@ END{
     print("~~~~~~~")
     for(key in Elements){
         M = split(Connection[key], Temp, ",")
-        if(M == 2){
-        } else if (M == 3){
-            s = Connection[key]
-            for(i=1; i<=M; i++){
-            }
-        } else if (M == 4){
+	if (M == 4){
             print("absolute middle: " key)
         }
     } 

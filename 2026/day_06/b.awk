@@ -51,7 +51,6 @@ END{
             corners_list = corners_list "," key
         } else if (M == 3){
             sides += 1
-            s = Connection[key]
             sides_list = sides_list "," key
         } else if (M == 4){
             middles += 1
@@ -60,11 +59,11 @@ END{
     split(substr(corners_list, 2), CL, ",")
     print("top left corner is " CL[1])
     EDGE = ""
-    TR = top_right(CL[1], sides_list)
+    TR = top_right(CL[1], sides_list) #loads the value into EDGE
     EDGE = CL[1] EDGE 
     print("top right corner is " TR)
 
-    #next calculate the absolute position of every node in the square, by going row by row, starting at the top edge we have already found.
+    #next calculate the absolute position of every relevant node in the square, by going row by row, starting at the top edge we have already found.
     index_from(EDGE, 1)
     print(Pos[1] " -> 47,30")
     print(Pos[2] " -> 29,59")
@@ -74,6 +73,7 @@ END{
     split(Pos[2], A2, ",")
     split(Pos[3], A3, ",")
     split(Pos[2026], A4, ",")
+    #linear interpolation to find the result.
     if((A1[1] - 47) == (A2[1] - 29)){
 	R1 = A4[1] - (A1[1] - 47)
     } else if ((A1[1] + 47) == (A2[1] + 29)){
@@ -94,8 +94,7 @@ function index_from(edge, row_number,      M, E, i){
     if(!edge){return(0)}
     M = split(edge, E, ",")
     for(i=1; i<=M; i++){
-        Index[row_number, i] = E[i]
-        Pos[E[i]] = row_number "," i
+	Pos[E[i]] = row_number "," i
     }
     edge2 = next_edge(edge)
     return(index_from(edge2, row_number+1))
