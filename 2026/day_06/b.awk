@@ -4,7 +4,7 @@ function top_right(TL, sides_list,      B){
     return(walk_edge(B[1], TL, sides_list, corners_list))
 }
 function walk_edge(node, behind, edge, corners,     B, M, i){
-    #behind starts as a corner, and node is one of the peers of that corner. We walk towards another corner, making a list of the nodes on this edge.
+    #behind starts as a corner, and node is one of the peers of that corner. We walk towards another corner, making a list of the nodes on this edge into the global variable EDGE.
     EDGE = EDGE "," node
     M = split(Connection[node], B, ",")
     for(i=1; i<=M; i++){
@@ -39,32 +39,27 @@ function is_in(a, l,      M, L){
     }
 }
 END{
-    corners = 0
-    sides = 0
-    middles = 0
     corners_list = ""
     sides_list = ""
+    #identify corners and edges because they have 2 or 3 peers instead of 4.
     for(key in Elements){
         M = split(Connection[key], Temp, ",")
         if(M == 2){
-            corners += 1
             corners_list = corners_list "," key
         } else if (M == 3){
-            sides += 1
             sides_list = sides_list "," key
-        } else if (M == 4){
-            middles += 1
         }
     }
     split(substr(corners_list, 2), CL, ",")
     print("top left corner is " CL[1])
     EDGE = ""
-    TR = top_right(CL[1], sides_list) #loads the value into EDGE
+    TR = top_right(CL[1], sides_list) #sets EDGE to store the list of nodes on the top row of the square.
     EDGE = CL[1] EDGE 
     print("top right corner is " TR)
 
-    #next calculate the absolute position of every relevant node in the square, by going row by row, starting at the top edge we have already found.
+    #next calculate the absolute position of every node in the square, by going row by row, starting at the top edge we have already found.
     index_from(EDGE, 1)
+
     print(Pos[1] " -> 47,30")
     print(Pos[2] " -> 29,59")
     print(Pos[3] " -> 56,35")
@@ -91,6 +86,7 @@ END{
     print("result: " R1 "," R2)
 }
 function index_from(edge, row_number,      M, E, i){
+    #storing absolute position of every node in the square.
     if(!edge){return(0)}
     M = split(edge, E, ",")
     for(i=1; i<=M; i++){
