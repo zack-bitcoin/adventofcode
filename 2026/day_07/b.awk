@@ -145,7 +145,7 @@ function replace_in_lines(a, b,     i, l, M, j, r){
     if(a == b){
 	return(0)
     }
-    print("replace in lines " a, b)
+    #print("replace in lines " a, b)
     for(i=1; i<=NR; i++){
 	l = Lines[i]
 	M = split(l, L, " ")
@@ -174,7 +174,7 @@ function add_if_new(line,       i, L){
 	}
     }
     Lines[NR+1] = line
-    print("learned: " Lines[NR+1], NR+1)
+    #print("learned fact: " Lines[NR+1], NR+1)
     NR+=1
     return(0)
 }
@@ -184,7 +184,6 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 	print("X is at: " Values["X"])
 	exit
     }
-    print("learning " NR)
     learned = 0
     for(i=1; i<=NR; i++){
 	fact = Lines[i]
@@ -206,7 +205,6 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 		#Lines[i] = ""
 		}
 	    } else if (k2 in Values){
-		#print("sum 3")
 		if(!(k1 in values)){
 		Values[k1] = sum(Values[k2], F[3])
 		print("3 learned " k1 " is at " Values[k1])
@@ -233,7 +231,6 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 		Lines[i] = ""
 	    } else if ((k1 in Values) && (k2 in Values)){
 		delta = subtract(Values[k1], Values[k2])
-		print("sum 6")
 		Values[k3] = sum(Values[k1], delta)
 		print("6 learned " k3 " is at " Values[k3])
 		learned = 1
@@ -250,7 +247,7 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 function learn_equadistants(){
     NR1 = NR
     #if 2 pairs of points are equidistant
-    print("pairs of equidistant points\n")
+    print("pairs of equidistant points")
     for(i=1; i<=NR1; i++){
 	for(j=i+1; j<=NR1; j++){
 	    if(!((i, j) in LEARNED_EQUA)){
@@ -274,11 +271,6 @@ function learn_equadistants(){
 			if(k1 && k2){
 			    
 			    line = L4[1] " is " L1[3] " from " L3[1]
-			    print("l1: " Lines[i])
-			    print("l2: " Lines[j])
-			    print("l3: " Lines[k1])
-			    print("l4: " Lines[k2])
-			    print("newline: " line)
 			    Lines[k1] = 0
 			    Lines[k2] = 0
 			    add_if_new(line)
