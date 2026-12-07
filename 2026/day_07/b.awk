@@ -82,13 +82,13 @@ function learn_pairs(      NR1, i, j, fact1, fact2, F1, F2){
 		    } else if(match(fact1, /between/) && match(fact2, /between/) && (F1[1] == F2[1]) && ((F1[4] == F2[6]))){
 			#a, b, c,  a, d, b
 			replace_in_lines(F1[6], F2[4])
-			#Lines[i] = ""
-			#Lines[j] = ""
+			Lines[i] = ""
+			Lines[j] = ""
 		    } else if(match(fact1, /between/) && match(fact2, /between/) && (F1[1] == F2[1]) && ((F1[6] == F2[4]))){
 			#a, b, c,  a, c, d
 			replace_in_lines(F1[4], F2[6])
-			#Lines[i] = ""
-			#Lines[j] = ""
+			Lines[i] = ""
+			Lines[j] = ""
 		    } else if(match(fact1, /between/) && match(fact2, /between/) && same_pair(F1[4], F1[6], F2[4], F2[6])){
 			#if 2 points are in the middle of the same pair of points, then they are the same point
 			#a b c d b c
@@ -96,27 +96,23 @@ function learn_pairs(      NR1, i, j, fact1, fact2, F1, F2){
 			if(!(F1[1] == F2[1])){
 			    replace_in_lines(F1[1], F2[1])
 			}
-			#Lines[i] = ""
-			#Lines[j] = ""
+			Lines[i] = ""
+			Lines[j] = ""
 		    } else if(match(fact1, /between/) && match(fact2, /between/) && (F1[1] == F2[1]) &&  (F1[6] ==  F2[6])){
 			#a b c, a d c
 			
 			if(!(F1[4] == F2[4])){
 			    replace_in_lines(F1[4], F2[4])
 			}
-			#Lines[i] = ""
-			#Lines[j] = ""
+			Lines[i] = ""
+			Lines[j] = ""
 		    } else if(match(fact1, /between/) && match(fact2, /between/) && (F1[1] == F2[1]) && (F1[4] == F2[4])) {
 			#a b c, a b d
 			if(!(F1[6] == F2[6])){
 			    replace_in_lines(F1[6], F2[6])
 			}
-			#Lines[i] = ""
-			#Lines[j] = ""
-		    } else if (match(fact1, /between/) && match(fact2, /between/) && (F1[1] == F2[6]) && (F1[6] == F2[4])){
-			#half middle case unhandled
-		    } else if (match(fact1, /between/) && match(fact2, /between/) && (F1[4] == F2[6]) && (F1[6] == F2[1])){
-			#half middle case unhandled
+			Lines[i] = ""
+			Lines[j] = ""
 		    }
 		}
 	    }
@@ -185,28 +181,24 @@ function add_if_new(line,       i, L){
 
 function learn(          learned, fact, F, k1, k2, k3, i){
     if("X" in Values){
-	print("done:" Values["X"])
+	print("X is at: " Values["X"])
 	exit
     }
     print("learning " NR)
     learned = 0
     for(i=1; i<=NR; i++){
 	fact = Lines[i]
-	if(fact){
-	    #print("attempt to learn from: " fact)
-	}
 	split(fact, F, " ")
 	if(fact == ""){
 	} else if(match(fact, /at/)){
 	    print("1 learned " F[1] " is at " F[4])
 	    learned = 1
 	    Values[F[1]] = F[4]
-	    #Lines[i] = ""
+	    Lines[i] = ""
 	} else if(match(fact, /from/)){
 	    k1 = F[1]
 	    k2 = F[5]
 	    if(k1 in Values){
-		#print("sum 2, " k1, Values[k1], F[3])
 		if(!(k2 in Values)){
 		Values[k2] = sum(Values[k1], neg(F[3]))
 		print("2 learned " k2 " is at " Values[k2])
@@ -228,35 +220,24 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 	    k1 = F[1]
 	    k2 = F[4]
 	    k3 = F[6]
-	    #print("between " k1, k2, k3, "v1:" Values[k1], "v2:" Values[k2], "v3:" Values[k3])
 	    if((k2 in Values) && (k3 in Values)){
 		Values[k1] = middle(Values[k2], Values[k3])
 		print("4 learned " k1 " is at " Values[k1])
 		learned = 1
-		#Lines[i] = ""
+		Lines[i] = ""
 	    } else if ((k1 in Values) && (k3 in Values)){
 		delta = subtract(Values[k1], Values[k3])
 		Values[k2] = sum(Values[k1], delta)
 		print("5 learned " k2 " is at " Values[k2])
 		learned = 1
-		#Lines[i] = ""
+		Lines[i] = ""
 	    } else if ((k1 in Values) && (k2 in Values)){
 		delta = subtract(Values[k1], Values[k2])
 		print("sum 6")
 		Values[k3] = sum(Values[k1], delta)
 		print("6 learned " k3 " is at " Values[k3])
 		learned = 1
-		#Lines[i] = ""
-	    } else {
-		if(!(k1 in Values)){
-		    #print(k1 " is unknown")
-		}
-		if(!(k2 in Values)){
-		    #print(k2 " is unknown")
-		}
-		if(!(k3 in Values)){
-		    #print(k3 " is unknown")
-		}
+		Lines[i] = ""
 	    }
 	}
     }
