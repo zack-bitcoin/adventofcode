@@ -40,7 +40,6 @@ function learn_pairs(      NR1, i, j, fact1, fact2, F1, F2){
 	for(j=1; j<=NR1; j++){
 	    if(!((i, j) in LEARNED)){
 		LEARNED[i, j] = 1
-	       
 		fact1 = Lines[i]
 		fact2 = Lines[j]
 		if((fact1) && (fact2) && (!(i == j))){
@@ -133,52 +132,38 @@ function share_two(a1, b1, c1, a2, b2, c2,     sum){
     return(sum == 2)
 }
 function same_pair(a1, b1, a2, b2){
-    if((a1 == a2) && (b1 == b2)){
+    if((a1 == a2) && (b1 == b2))
 	return(1)
-    }
-    if((a1 == b2) && (a2 == b1)){
+    if((a1 == b2) && (a2 == b1))
 	return(1)
-    }
     return(0)
 }
 function replace_in_lines(a, b,     i, l, M, j, r){
-    if(a == b){
-	return(0)
-    }
-    #print("replace in lines " a, b)
+    if(a == b){ return(0) }
     for(i=1; i<=NR; i++){
 	l = Lines[i]
 	M = split(l, L, " ")
-	for(j=1; j<=M; j++){
-	    if(L[j] == a){
+	for(j=1; j<=M; j++)
+	    if(L[j] == a)
 		L[j] = b
-	    }
-	}
 	r = ""
-	for(j=1; j<=M; j++){
+	for(j=1; j<=M; j++)
 	    r = r " " L[j]
-	}
 	Lines[i] = substr(r, 2)
     }
 }
 function add_if_new(line,       i, L){
     if(match(line, /from/)){
 	split(line, L, " ")
-	if(L[1] == L[5]){
-	    return(0)
-	}
+	if(L[1] == L[5]){ return(0)}
     }
-    for(i=1; i<=NR; i++){
-	if(line == Lines[i]){
+    for(i=1; i<=NR; i++)
+	if(line == Lines[i])
 	    return(0)
-	}
-    }
     Lines[NR+1] = line
-    #print("learned fact: " Lines[NR+1], NR+1)
     NR+=1
     return(0)
 }
-
 function learn(          learned, fact, F, k1, k2, k3, i){
     if("X" in Values){
 	print("X is at: " Values["X"])
@@ -246,7 +231,6 @@ function learn(          learned, fact, F, k1, k2, k3, i){
 }
 function learn_equadistants(){
     NR1 = NR
-    #if 2 pairs of points are equidistant
     print("pairs of equidistant points")
     for(i=1; i<=NR1; i++){
 	for(j=i+1; j<=NR1; j++){
