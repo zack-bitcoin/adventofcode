@@ -1,3 +1,8 @@
+/Seed/ { Seed = $2 }
+/start/ { Start = $3 }
+/length/ { Length = $3 }
+function tri(n){return(int(n*(n+1)/2))}
+function itri(t){return(int((sqrt(1+(8*t))-1)/2))}
 function doit(n) {
     if(n <= (length(Seed))){return(substr(Seed,n,1))}
     n2 = n - length(Seed)
@@ -5,11 +10,6 @@ function doit(n) {
     n4 = tri(n3)-n2+(2*(n3+1))
     return(doit(n4))
 }
-/Seed/ { Seed = $2 }
-/start/ { Start = $3 }
-/length/ { Length = $3 }
-function tri(n){return(int(n*(n+1)/2))}
-function itri(t){return(int((sqrt(1+(8*t))-1)/2))}
 END{
     Boost = 100000000000000
     for(i=0; i<Length; i++){
@@ -18,4 +18,3 @@ END{
     }
     print("part1: " part1 " part2: "part2)
 }
-
