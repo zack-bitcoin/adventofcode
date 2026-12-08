@@ -20,13 +20,15 @@ function itri(t){
 }
 END{
     Boost = 100000000000000
-    Start = Start + Boost
-    for(i=0; i<Length; i++)
-	result = result doit(Start+i)
-    print(result)
+    for(i=0; i<Length; i++){
+	result = result doit(Start+Boost+i)
+	part1 = part1 doit(Start+i)
+    }
+    print("part1: " part1)
+    print("part2: " result)
     for(key in DOIT){
 	sum += 1
     }
-    print("used memory: " sum)
+    print("calculated this many letters of the string: " sum)
 }
 

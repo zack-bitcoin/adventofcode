@@ -1,1 +1,1 @@
-run like `awk -f a.awk input` and `awk -f b.awk input`
+run like `awk -f doit.awk input` 
