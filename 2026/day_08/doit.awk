@@ -1,8 +1,9 @@
 function doit(n) {
     if(n <= (length(Seed))){return(substr(Seed,n,1))}
     n2 = n - length(Seed)
-    n3 = tri(itri(n2-1))-n2+(2*(itri(n2-1)+1))
-    return(doit(n3))
+    n3 = itri(n2-1)
+    n4 = tri(n3)-n2+(2*(n3+1))
+    return(doit(n4))
 }
 /Seed/ { Seed = $2 }
 /start/ { Start = $3 }
