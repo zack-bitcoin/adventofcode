@@ -3,7 +3,7 @@
 /length/ { Length = $3 }
 function tri(n){return(int(n*(n+1)/2))}
 function itri(t){return(int((sqrt(1+(8*t))-1)/2))}
-function doit(n) {
+function doit(n,        n2, n3, n4) {
     if(n <= (length(Seed))){return(substr(Seed,n,1))}
     n2 = n - length(Seed)
     n3 = itri(n2-1)
